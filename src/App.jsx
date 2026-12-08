@@ -100,8 +100,8 @@ const LanguageSwitcher = () => {
 
     return (
         <div className="absolute top-4 right-4 flex space-x-2">
-            <button onClick={() => switchLang('nl')} className={`px-3 py-1 text-sm rounded-md transition-colors ${language === 'nl' ? 'bg-cyan-400 text-[#20747F] font-bold' : 'bg-white/20 text-white'}`}>NL</button>
-            <button onClick={() => switchLang('en')} className={`px-3 py-1 text-sm rounded-md transition-colors ${language === 'en' ? 'bg-cyan-400 text-[#20747F] font-bold' : 'bg-white/20 text-white'}`}>EN</button>
+            <button onClick={() => switchLang('nl')} className={`px-3 py-1 text-sm rounded-md transition-colors ${language === 'nl' ? 'bg-cyan-400 text-[#2A8085] font-bold' : 'bg-white/20 text-white'}`}>NL</button>
+            <button onClick={() => switchLang('en')} className={`px-3 py-1 text-sm rounded-md transition-colors ${language === 'en' ? 'bg-cyan-400 text-[#2A8085] font-bold' : 'bg-white/20 text-white'}`}>EN</button>
         </div>
     );
 };
@@ -117,12 +117,12 @@ const LandingPage = ({ onGoToForm }) => {
                     src="https://pub-36abfb48eca14eb8b366a0211191ef0e.r2.dev/toegankelijkheid/5TKnDrWp0dW5ftg5nJ5zl9zgU98Tvhv2.jpg"
                     alt={t('imageAlt')}
                     className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                    onError={(e) => { e.target.onerror = null; e.target.src='https://placehold.co/600x400/20747F/FFFFFF?text=CTF+Festival'; }}
+                    onError={(e) => { e.target.onerror = null; e.target.src='https://placehold.co/600x400/2A8085/FFFFFF?text=CTF+Festival'; }}
                 />
             </div>
             <button
                 onClick={onGoToForm}
-                className="w-full sm:w-auto bg-cyan-400 hover:bg-cyan-300 text-[#20747F] font-bold py-3 px-8 rounded-full text-lg transition-all duration-300 ease-in-out transform hover:scale-105 shadow-lg focus:outline-none focus:ring-4 focus:ring-cyan-200"
+                className="w-full sm:w-auto bg-cyan-400 hover:bg-cyan-300 text-[#2A8085] font-bold py-3 px-8 rounded-full text-lg transition-all duration-300 ease-in-out transform hover:scale-105 shadow-lg focus:outline-none focus:ring-4 focus:ring-cyan-200"
             >
                 {t('goToForm')}
             </button>
@@ -178,7 +178,7 @@ const SafetyForm = ({ onGoToLanding }) => {
                 <p className="text-lg mb-6">{t('successMessage')}</p>
                 <button
                     onClick={onGoToLanding}
-                    className="w-full sm:w-auto bg-cyan-400 hover:bg-cyan-300 text-[#20747F] font-bold py-3 px-8 rounded-full text-lg transition-all duration-300"
+                    className="w-full sm:w-auto bg-cyan-400 hover:bg-cyan-300 text-[#2A8085] font-bold py-3 px-8 rounded-full text-lg transition-all duration-300"
                 >
                     {t('backToHome')}
                 </button>
@@ -224,7 +224,7 @@ const SafetyForm = ({ onGoToLanding }) => {
                     </button>
                 </div>
                 <div className="pt-4">
-                    <button type="submit" disabled={status === 'loading'} className="w-full bg-cyan-400 hover:bg-cyan-300 text-[#20747F] font-bold py-3 px-8 rounded-full text-lg transition-all duration-300 ease-in-out transform hover:scale-105 shadow-lg focus:outline-none focus:ring-4 focus:ring-cyan-200 disabled:bg-gray-500 disabled:cursor-not-allowed disabled:scale-100">
+                    <button type="submit" disabled={status === 'loading'} className="w-full bg-cyan-400 hover:bg-cyan-300 text-[#2A8085] font-bold py-3 px-8 rounded-full text-lg transition-all duration-300 ease-in-out transform hover:scale-105 shadow-lg focus:outline-none focus:ring-4 focus:ring-cyan-200 disabled:bg-gray-500 disabled:cursor-not-allowed disabled:scale-100">
                         {status === 'loading' ? t('submittingButton') : t('submitButton')}
                     </button>
                 </div>
@@ -241,7 +241,7 @@ export default function App() {
 
     return (
         <LanguageProvider>
-            <div className="bg-[#20747F] min-h-screen font-sans text-white flex items-center justify-center p-4 sm:p-6 lg:p-8 relative">
+            <div className="bg-[#2A8085] min-h-screen font-sans text-white flex items-center justify-center p-4 sm:p-6 lg:p-8 relative">
                 <LanguageSwitcher />
                 <div className="w-full max-w-2xl mx-auto">
                     {currentPage === 'landing' && <LandingPage onGoToForm={goToForm} />}
