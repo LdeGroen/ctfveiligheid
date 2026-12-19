@@ -122,7 +122,7 @@ const LandingPage = ({ onGoToForm }) => {
             </div>
             <button
                 onClick={onGoToForm}
-                className="w-full sm:w-auto bg-cyan-400 hover:bg-cyan-300 text-[#2A8085] font-bold py-3 px-8 rounded-full text-lg transition-all duration-300 ease-in-out transform hover:scale-105 shadow-lg focus:outline-none focus:ring-4 focus:ring-cyan-200"
+                className="w-full sm:w-auto bg-cyan-400 hover:bg-cyan-300 text-[#2A8085] font-bold py-3 px-8 rounded-full text-lg transition-all duration-300 ease-in-out transform hover:scale-105 shadow-lg focus:outline-hidden focus:ring-4 focus:ring-cyan-200"
             >
                 {t('goToForm')}
             </button>
@@ -198,19 +198,19 @@ const SafetyForm = ({ onGoToLanding }) => {
             <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
                     <label htmlFor="Naam" className="block text-sm font-medium text-gray-200 mb-1">{t('nameLabel')}</label>
-                    <input type="text" name="Naam" id="Naam" value={formData.Naam} onChange={handleChange} className="w-full bg-white/10 border-2 border-transparent focus:border-cyan-400 rounded-lg p-3 text-white placeholder-gray-400 focus:outline-none focus:ring-0 transition-all duration-300" placeholder={t('namePlaceholder')} />
+                    <input type="text" name="Naam" id="Naam" value={formData.Naam} onChange={handleChange} className="w-full bg-white/10 border-2 border-transparent focus:border-cyan-400 rounded-lg p-3 text-white placeholder-gray-400 focus:outline-hidden focus:ring-0 transition-all duration-300" placeholder={t('namePlaceholder')} />
                 </div>
                 <div>
                     <label htmlFor="Telefoonnummer" className="block text-sm font-medium text-gray-200 mb-1">{t('phoneLabel')}</label>
-                    <input type="tel" name="Telefoonnummer" id="Telefoonnummer" value={formData.Telefoonnummer} onChange={handleChange} className="w-full bg-white/10 border-2 border-transparent focus:border-cyan-400 rounded-lg p-3 text-white placeholder-gray-400 focus:outline-none focus:ring-0 transition-all duration-300" placeholder="0612345678" />
+                    <input type="tel" name="Telefoonnummer" id="Telefoonnummer" value={formData.Telefoonnummer} onChange={handleChange} className="w-full bg-white/10 border-2 border-transparent focus:border-cyan-400 rounded-lg p-3 text-white placeholder-gray-400 focus:outline-hidden focus:ring-0 transition-all duration-300" placeholder="0612345678" />
                 </div>
                 <div>
                     <label htmlFor="Email" className="block text-sm font-medium text-gray-200 mb-1">{t('emailLabel')}</label>
-                    <input type="email" name="Email" id="Email" value={formData.Email} onChange={handleChange} className="w-full bg-white/10 border-2 border-transparent focus:border-cyan-400 rounded-lg p-3 text-white placeholder-gray-400 focus:outline-none focus:ring-0 transition-all duration-300" placeholder={t('emailPlaceholder')} />
+                    <input type="email" name="Email" id="Email" value={formData.Email} onChange={handleChange} className="w-full bg-white/10 border-2 border-transparent focus:border-cyan-400 rounded-lg p-3 text-white placeholder-gray-400 focus:outline-hidden focus:ring-0 transition-all duration-300" placeholder={t('emailPlaceholder')} />
                 </div>
                 <div>
                     <label htmlFor="Event" className="block text-sm font-medium text-gray-200 mb-1">{t('eventLabel')}</label>
-                    <textarea name="Event" id="Event" rows="6" maxLength={MAX_TEKENS} value={formData.Event} onChange={handleChange} required className="w-full bg-white/10 border-2 border-transparent focus:border-cyan-400 rounded-lg p-3 text-white placeholder-gray-400 focus:outline-none focus:ring-0 transition-all duration-300" placeholder={t('eventPlaceholder')}></textarea>
+                    <textarea name="Event" id="Event" rows="6" maxLength={MAX_TEKENS} value={formData.Event} onChange={handleChange} required className="w-full bg-white/10 border-2 border-transparent focus:border-cyan-400 rounded-lg p-3 text-white placeholder-gray-400 focus:outline-hidden focus:ring-0 transition-all duration-300" placeholder={t('eventPlaceholder')}></textarea>
                     {formData.Event.length > MAX_TEKENS - 500 && (
                         <p className={`text-xs mt-1 text-right ${formData.Event.length >= MAX_TEKENS ? 'text-red-300 font-bold' : 'text-gray-300'}`}>
                             {formData.Event.length >= MAX_TEKENS ? t('tooLong') : `${MAX_TEKENS - formData.Event.length} ${t('charsLeft')}`}
@@ -219,12 +219,12 @@ const SafetyForm = ({ onGoToLanding }) => {
                 </div>
                 <div className="flex items-center justify-between gap-4">
                     <span className="text-sm font-medium text-gray-200">{t('contactQuestion')}</span>
-                    <button type="button" onClick={toggleContact} className={`relative inline-flex items-center h-6 rounded-full w-11 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-[#2a8e9a] focus:ring-cyan-400 ${formData.Contact ? 'bg-cyan-400' : 'bg-gray-500'}`}>
+                    <button type="button" onClick={toggleContact} className={`relative inline-flex items-center h-6 rounded-full w-11 transition-colors duration-300 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-offset-[#2a8e9a] focus:ring-cyan-400 ${formData.Contact ? 'bg-cyan-400' : 'bg-gray-500'}`}>
                         <span className={`inline-block w-4 h-4 transform bg-white rounded-full transition-transform duration-300 ${formData.Contact ? 'translate-x-6' : 'translate-x-1'}`} />
                     </button>
                 </div>
                 <div className="pt-4">
-                    <button type="submit" disabled={status === 'loading'} className="w-full bg-cyan-400 hover:bg-cyan-300 text-[#2A8085] font-bold py-3 px-8 rounded-full text-lg transition-all duration-300 ease-in-out transform hover:scale-105 shadow-lg focus:outline-none focus:ring-4 focus:ring-cyan-200 disabled:bg-gray-500 disabled:cursor-not-allowed disabled:scale-100">
+                    <button type="submit" disabled={status === 'loading'} className="w-full bg-cyan-400 hover:bg-cyan-300 text-[#2A8085] font-bold py-3 px-8 rounded-full text-lg transition-all duration-300 ease-in-out transform hover:scale-105 shadow-lg focus:outline-hidden focus:ring-4 focus:ring-cyan-200 disabled:bg-gray-500 disabled:cursor-not-allowed disabled:scale-100">
                         {status === 'loading' ? t('submittingButton') : t('submitButton')}
                     </button>
                 </div>
